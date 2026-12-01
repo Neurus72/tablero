@@ -791,14 +791,16 @@ function trRevisar(p, kmh, rumbo, prec) {
     if (dFin < trAct.dFinMin) trAct.dFinMin = dFin;
     trAct.dFin = dFin;
     trAct.prom = seg >= 3 ? trAct.dist / seg * 3.6 : 0;
-    const salio = (trAct.dFinMin < TR_ENTRA_M && dFin > trAct.dFinMin + 20) || dFin < 15 ||
-      seg > 3600 || trAct.dist > trAct.largo * 1.6 + 1000;   // pasó la salida, o se fue por otro lado
+    const salio = (trAct.dFinMin < TR_ENTRA_M && dFin > trAct.dFinMin + 20) || dFin < 15;   // pasó la salida
+    // v28: se fue por otro lado (se alejó 3 km de la salida, anduvo mucho más que el tramo o pasó 1 hora): se cierra sin decir nada
+    if (!salio && (dFin > trAct.dFinMin + 3000 || seg > 3600 || trAct.dist > trAct.largo * 1.6 + 1000)) { trCerrar(); return; }
     if (salio) {
       trAct.fin = ahora;
       if (!camActual) decir("Fin del control por tramo. Tu promedio fue " + Math.round(trAct.prom));
       trMostrar(); return;
     }
-    if (t[4] && trAct.prom > t[4] && seg >= 10 && ahora - trAct.vozUlt > TR_VOZ_CADA && !camActual) {
+    // v28: en tramos largos (más de 3 km) la voz repite cada 2 min (cada 20 s cansaba: un tramo de 65 km dura 40 min)
+    if (t[4] && Math.round(trAct.prom) > t[4] && seg >= 10 && ahora - trAct.vozUlt > (trAct.largo > 3000 ? 120000 : TR_VOZ_CADA) && !camActual) {
       trAct.vozUlt = ahora;
       decir("Tu promedio es " + Math.round(trAct.prom) + ". Máxima " + t[4] + ". Bajá la velocidad");
     }
@@ -809,7 +811,7 @@ function trRevisar(p, kmh, rumbo, prec) {
     if (d < trProx.dMin) { trProx.dMin = d; trProx.tMin = ahora; trProx.pMin = p; }
     if (trProx.dMin < TR_ENTRA_M && d > trProx.dMin + 20) {   // pasó por la entrada: empieza a contar desde ahí
       const t0 = trProx.tMin;
-      trAct = { i: trProx.i, t0: t0, dist: distancia(trProx.pMin, p) * 1000, ult: p, largo: distancia(trP(t, 0), trP(t, 1)) * 1000,
+      trAct = { i: trProx.i, t0: t0, dist: distancia(trProx.pMin, p) * 1000, ult: p, largo: trLargo(t),
         dFin: 1e9, dFinMin: 1e9, prom: 0, vozUlt: 0, fin: 0 };
       trProx = null;
       if (!camActual) decir("Empieza el control por tramo" + (t[4] ? ". Mantené el promedio debajo de " + t[4] : ""));
@@ -832,20 +834,22 @@ function trRevisar(p, kmh, rumbo, prec) {
     mejor = i; mejorD = d;
   }
   if (mejor < 0) return;
-  const t = TRAMOS[mejor], largo = distancia(trP(t, 0), trP(t, 1)) * 1000;
+  const t = TRAMOS[mejor], largo = trLargo(t);
   trVistos[mejor] = ahora;
   trProx = { i: mejor, dMin: mejorD, tMin: ahora, pMin: p };
   if (!camActual) decir("Control de velocidad por tramo a " + metrosTexto(mejorD) + ". Se mide el promedio en " + metrosTexto(largo) +
     (t[4] ? ". Máxima " + t[4] : ""));
   trMostrar(mejorD);
 }
+// v28: largo del tramo POR EL CAMINO (8º dato de TRAMOS, en metros) si se sabe; si no, en línea recta
+function trLargo(t) { return t[7] || distancia(trP(t, 0), trP(t, 1)) * 1000; }
 function trKm(d) { return d >= 1000 ? (d / 1000).toFixed(1).replace(".", ",") + " km" : Math.round(d / 10) * 10 + " m"; }
 function trMostrar(d) {
   const caja = $("tramo");
   const k = trAct || trProx; if (!k) { caja.className = ""; return; }
   const t = TRAMOS[k.i];
   $("tr-max").textContent = t[4] || "?";
-  $("tr-t3").textContent = ["Tramo de " + trKm(distancia(trP(t, 0), trP(t, 1)) * 1000), t[5], t[6]].filter(Boolean).join(" · ");
+  $("tr-t3").textContent = ["Tramo de " + trKm(trLargo(t)), t[5], t[6]].filter(Boolean).join(" · ");
   let clase = "on";
   if (trProx) {
     $("tr-t1").textContent = "CONTROL POR TRAMO";
@@ -855,10 +859,10 @@ function trMostrar(d) {
     $("tr-t1").textContent = "FIN DEL TRAMO";
     $("tr-t2").textContent = "Tu promedio: " + Math.round(trAct.prom) + " km/h";
   } else {
-    const pasado = t[4] && trAct.prom > t[4] && (trAct.ult.t - trAct.t0) >= 10000;
+    const pasado = t[4] && Math.round(trAct.prom) > t[4] && (trAct.ult.t - trAct.t0) >= 10000;   // v28: redondeado (no "promedio 100, máxima 100")
     if (pasado) clase += " pasado";
     $("tr-t1").textContent = "PROMEDIO " + Math.round(trAct.prom) + " km/h";
-    $("tr-t2").textContent = pasado ? "¡BAJÁ LA VELOCIDAD!" : "Faltan " + trKm(trAct.dFin) + " del tramo";
+    $("tr-t2").textContent = pasado ? "¡BAJÁ LA VELOCIDAD!" : "Faltan " + trKm(t[7] ? Math.max(trAct.dFin, t[7] - trAct.dist) : trAct.dFin) + " del tramo";   // v28
   }
   caja.className = camActual ? "" : clase;   // si hay una cámara, se ve la cámara
 }
@@ -1094,7 +1098,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 // Al abrir (y cada 30 min, y al volver a la pantalla) se fija en internet la VERSION de sw.js publicada; si es distinta
 // de la de esta página, con el auto PARADO aparece la franja verde. Un toque recarga la página nueva (sin desinstalar).
 // Sin señal no pregunta nada. OJO: APP_VERSION tiene que ser IGUAL a VERSION de sw.js en cada publicación.
-const APP_VERSION = "infocam-v27-1";
+const APP_VERSION = "infocam-v28-1";
 let actHay = false, actParado = true;
 function actPintar() {
   const on = actHay && actParado, b = document.body.classList;
