@@ -1060,5 +1060,12 @@ const CAMARAS = [
 [-37.85768,-57.61365,0,"El Casal","RP 2"],
 [-37.98725,-57.54487,0,"Mar del Plata","Av. Peralta Ramos"],
 [-38.01692,-57.52684,0,"Mar del Plata","Av. Peralta Ramos"],
-[-34.90762,-58.43520,0,"Guernica","Camino de las Latas"]
+[-34.90762,-58.43520,0,"Guernica","Camino de las Latas"],
+// v30 (02-dic-2026): 6 más, con la máxima que puso Ricar
+[-38.25928,-57.83618,40,"Miramar","Calle 38"],
+[-36.65265,-57.78794,60,"General Guido","RP 2"],
+[-35.86745,-57.89962,60,"Lezama","RP 2"],
+[-34.87393,-58.41331,40,"Monte Grande","Camino de las Latas"],
+[-34.78609,-58.38945,60,"Temperley","Almirante Brown"],
+[-34.78193,-58.38969,60,"Temperley","Almirante Brown"]
 ];
