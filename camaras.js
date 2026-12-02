@@ -1050,5 +1050,15 @@ const CAMARAS = [
 [-24.53170,-65.07770,60,"Pampa Blanca",""],
 [-24.53046,-65.07696,60,"Pampa Blanca",""],
 [-23.81018,-64.78706,0,"Libertador General San Martín",""],
-[-23.76680,-64.76431,60,"Calilegua","RN 34"]
+[-23.76680,-64.76431,60,"Calilegua","RN 34"],
+// v29 (02-dic-2026): avisadas por los usuarios y aprobadas por Ricar (herramientas/camaras_extra.json)
+[-34.97429,-58.46753,0,"San Vicente","RP 58"],
+[-35.02893,-58.36528,0,"San Vicente","RP 6"],
+[-35.05031,-58.11608,0,"Abasto","RP 6"],
+[-36.64284,-57.78756,0,"General Guido","RP 2"],
+[-36.86325,-57.87207,0,"Maipú","RP 2"],
+[-37.85768,-57.61365,0,"El Casal","RP 2"],
+[-37.98725,-57.54487,0,"Mar del Plata","Av. Peralta Ramos"],
+[-38.01692,-57.52684,0,"Mar del Plata","Av. Peralta Ramos"],
+[-34.90762,-58.43520,0,"Guernica","Camino de las Latas"]
 ];
