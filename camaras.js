@@ -1051,21 +1051,26 @@ const CAMARAS = [
 [-24.53046,-65.07696,60,"Pampa Blanca",""],
 [-23.81018,-64.78706,0,"Libertador General San Martín",""],
 [-23.76680,-64.76431,60,"Calilegua","RN 34"],
-// v29 (02-dic-2026): avisadas por los usuarios y aprobadas por Ricar (herramientas/camaras_extra.json)
-[-34.97429,-58.46753,0,"San Vicente","RP 58"],
-[-35.02893,-58.36528,0,"San Vicente","RP 6"],
-[-35.05031,-58.11608,0,"Abasto","RP 6"],
-[-36.64284,-57.78756,0,"General Guido","RP 2"],
-[-36.86325,-57.87207,0,"Maipú","RP 2"],
-[-37.85768,-57.61365,0,"El Casal","RP 2"],
-[-37.98725,-57.54487,0,"Mar del Plata","Av. Peralta Ramos"],
-[-38.01692,-57.52684,0,"Mar del Plata","Av. Peralta Ramos"],
-[-34.90762,-58.43520,0,"Guernica","Camino de las Latas"],
-// v30 (02-dic-2026): 6 más, con la máxima que puso Ricar
-[-38.25928,-57.83618,40,"Miramar","Calle 38"],
-[-36.65265,-57.78794,60,"General Guido","RP 2"],
-[-35.86745,-57.89962,60,"Lezama","RP 2"],
-[-34.87393,-58.41331,40,"Monte Grande","Camino de las Latas"],
+// Avisadas por los usuarios y aprobadas por Ricar (herramientas/camaras_extra.json). 6º dato optativo = rumbo:
+// la cámara mira a UNA sola mano (sólo se avisa yendo para ese lado, ±60°).
+[-34.78193,-58.38969,60,"Temperley","Almirante Brown"],
+[-34.83144,-58.41375,60,"Burzaco","Avenida Monteverde"],
+[-34.81544,-58.43161,40,"Luis Guillón","Santa Catalina"],
 [-34.78609,-58.38945,60,"Temperley","Almirante Brown"],
-[-34.78193,-58.38969,60,"Temperley","Almirante Brown"]
+[-34.87393,-58.41331,40,"Monte Grande","Camino de las Latas"],
+[-34.97429,-58.46753,60,"San Vicente","RP 58"],
+[-35.02898,-58.36484,80,"San Vicente","RP 6",83],
+[-35.02888,-58.36573,60,"San Vicente","RP 6",262],
+[-35.05031,-58.11608,60,"Abasto","RP 6"],
+[-35.86745,-57.89962,60,"Lezama","RP 2"],
+[-36.64145,-57.78751,60,"General Guido","RP 2",184],
+[-36.64424,-57.78760,80,"General Guido","RP 2",4],
+[-36.65265,-57.78794,60,"General Guido","RP 2"],
+[-36.86399,-57.87228,60,"Maipú","RP 2",186],
+[-36.86251,-57.87186,80,"Maipú","RP 2",7],
+[-37.85768,-57.61365,60,"El Casal","RP 2"],
+[-37.98725,-57.54487,60,"Mar del Plata","Av. Peralta Ramos"],
+[-38.01692,-57.52684,40,"Mar del Plata","Av. Peralta Ramos"],
+[-34.90762,-58.43520,40,"Guernica","Camino de las Latas"],
+[-38.25928,-57.83618,40,"Miramar","Calle 38"]
 ];

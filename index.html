@@ -637,6 +637,7 @@ function camRevisar(p, kmh, rumbo) {
     if (d > avisoM || d > mejorD) continue;
     const ang = d < 150 ? 60 : CAM_ANGULO;
     if (difAng(rumbo, rumboA(p, cp)) > ang) continue;
+    if (c[5] != null && difAng(rumbo, c[5]) > 60) continue;   // v31: cámara de UNA sola mano (6º dato = rumbo): la otra mano no se avisa
     mejor = i; mejorD = d;
   }
   if (mejor < 0) return;
@@ -1098,7 +1099,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 // Al abrir (y cada 30 min, y al volver a la pantalla) se fija en internet la VERSION de sw.js publicada; si es distinta
 // de la de esta página, con el auto PARADO aparece la franja verde. Un toque recarga la página nueva (sin desinstalar).
 // Sin señal no pregunta nada. OJO: APP_VERSION tiene que ser IGUAL a VERSION de sw.js en cada publicación.
-const APP_VERSION = "infocam-v30-1";
+const APP_VERSION = "infocam-v31-1";
 let actHay = false, actParado = true;
 function actPintar() {
   const on = actHay && actParado, b = document.body.classList;
